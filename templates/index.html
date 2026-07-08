@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Language Translator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page-shell">
+    <main class="container">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Prompt Engineering Project</p>
+                <h1>AI Language Translator</h1>
+                <!--<p class="subtitle">Translate text instantly with a clean, modern interface and voice playback.</p>-->
+            </div>
+        </header>
+
+        <div class="translator-card">
+            <div class="control-row">
+                <div class="field-group">
+                    <label class="field-label" for="srcLang">From</label>
+                    <select id="srcLang" aria-label="Source language">
+                        {% for code, lang in languages.items() %}
+                        <option value="{{ code }}">{{ lang }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="destLang">To</label>
+                    <select id="destLang" aria-label="Target language">
+                        {% for code, lang in languages.items() %}
+                        <option value="{{ code }}">{{ lang }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="switch-row">
+                <label class="switch">
+                    <input id="detectLang" type="checkbox">
+                    <span class="slider"></span>
+                </label>
+                <span class="switch-label">Detect source language</span>
+                <button class="action-button" type="button" onclick="swapLanguages()">↔ Swap</button>
+            </div>
+
+            <div class="text-grid">
+                <div class="panel">
+                    <label class="field-label" for="inputText">Original text</label>
+                    <textarea id="inputText" class="text-area" placeholder="Enter text to translate..."></textarea>
+                </div>
+                <div class="panel">
+                    <label class="field-label" for="outputText">Translation</label>
+                    <textarea id="outputText" class="text-area output" readonly placeholder="Translation appears here..."></textarea>
+                </div>
+            </div>
+
+            <div class="control-row" style="margin-top:12px; align-items:center;">
+                <div class="field-group">
+                    <label class="field-label" for="styleSelect">Style / Tone</label>
+                    <select id="styleSelect" aria-label="Style or tone for output">
+                        <option value="none">None</option>
+                        <option value="polite">Polite</option>
+                        <option value="professional">Professional</option>
+                        <option value="casual">Casual</option>
+                        <option value="older">Address older person</option>
+                        <option value="custom">Custom...</option>
+                    </select>
+                </div>
+
+                <div class="field-group" style="display:flex; align-items:center; margin-left:12px;">
+                    <label class="field-label" style="margin-right:8px;">Use LLM rewriter</label>
+                    <input id="useLLM" type="checkbox" />
+                </div>
+
+                <div class="field-group" id="customStyleGroup" style="display:none; flex:1;">
+                    <label class="field-label" for="customStyle">Custom style</label>
+                    <input id="customStyle" class="text-input" placeholder="e.g. very polite, friendly but formal" />
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="button" onclick="translateText()" class="primary">Translate</button>
+                <button type="button" onclick="speakInput()">🎤 Dictate</button>
+                <button type="button" onclick="speakText()">🔊 Speak</button>
+                <button type="button" onclick="clearText()">Clear</button>
+            </div>
+
+            <div id="statusBar" class="status-bar neutral">Ready to translate.</div>
+        </div>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
